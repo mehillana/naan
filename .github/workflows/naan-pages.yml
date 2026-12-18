@@ -1,4 +1,4 @@
-name: Deploy Naan to GitHub Pages
+name: Publica la web
 
 on:
   push:
@@ -56,6 +56,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Publica
         id: deployment
         uses: actions/deploy-pages@v4

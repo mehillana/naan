@@ -49,7 +49,7 @@ test('deriveRelayTopicPrefix and AES-GCM relay encryption protect room privacy',
   assert.notEqual(topicA, topicC);
   assert.equal(topicA.includes('ROOM42'), false);
 
-  const sample = {kind: 'message:send', text: 'Hola des de GitHub Pages! 🎉', n: 42};
+  const sample = {kind: 'message:send', text: 'Hola des de mehillana.cat! 🎉', n: 42};
   const encrypted = await encryptRelayJson('ROOM42', sample);
   assert.equal(encrypted[0], 0x01);
 

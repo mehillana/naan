@@ -707,7 +707,7 @@ export function SyncExportModal({
               Naan · {t(language, 'sync')} & HTML
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              GitHub Pages · Zero APIs · BroadcastChannel + AES-GCM
+              Web estàtica · Zero APIs · BroadcastChannel + AES-GCM
             </p>
           </div>
           <button

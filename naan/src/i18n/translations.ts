@@ -169,7 +169,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     appTagline: 'Xat glassmorphism en un sol fitxer HTML',
     landingHeroTitle: 'Converses fluides, sense servidors ni límits.',
     landingHeroSubtitle:
-      'Naan combina la claredat de Google Chat i la rapidesa de WhatsApp dins un únic fitxer HTML per a GitHub Pages: temes degradats, contactes, enquestes, llistes i sincronització entre pestanyes.',
+      'Naan combina la claredat de Google Chat i la rapidesa de WhatsApp dins un únic fitxer HTML: temes degradats, contactes, enquestes, llistes i sincronització entre pestanyes.',
     landingEnterCta: 'Entra a Naan',
     landingContactsCta: 'Gestiona contactes',
     landingFeature1Title: 'Temps real sense APIs',
@@ -303,17 +303,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     createRoomBtn: 'Obre sala en directe',
     serverUrlOptional: 'URL del servidor WebSocket (opcional, buit = relé xifrat)',
     liveRoomDesc:
-      'Comparteix el codi o l’enllaç d’invitació. Funciona tant amb servidor propi com a GitHub Pages (relé xifrat automàtic).',
+      'Comparteix el codi o l’enllaç d’invitació. Funciona amb servidor propi o, si no n’hi ha, amb relé xifrat automàtic.',
     liveRelayBadge: 'Relé E2EE',
     liveRelayModeLabel: 'Mode de connexió en directe',
-    liveModeAuto: 'Automàtic (Servidor o GitHub Pages)',
+    liveModeAuto: 'Automàtic (servidor o relé xifrat)',
     liveModeRelay: 'Relé públic xifrat (sense servidor)',
   },
   es: {
     appTagline: 'Chat glassmorphism en un solo archivo HTML',
     landingHeroTitle: 'Conversaciones fluidas, sin servidores ni límites.',
     landingHeroSubtitle:
-      'Naan une la claridad de Google Chat y la agilidad de WhatsApp en un único HTML para GitHub Pages: temas degradados, contactos, encuestas, listas y sincronización entre pestañas.',
+      'Naan une la claridad de Google Chat y la agilidad de WhatsApp en un único HTML: temas degradados, contactos, encuestas, listas y sincronización entre pestañas.',
     landingEnterCta: 'Entrar en Naan',
     landingContactsCta: 'Gestionar contactos',
     landingFeature1Title: 'Tiempo real sin APIs',
@@ -447,17 +447,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     createRoomBtn: 'Abrir sala en directo',
     serverUrlOptional: 'URL del servidor WebSocket (opcional, vacío = relé cifrado)',
     liveRoomDesc:
-      'Comparte el código o enlace de invitación. Funciona tanto con servidor propio como en GitHub Pages (relé cifrado automático).',
+      'Comparte el código o enlace de invitación. Funciona con servidor propio o, si no lo hay, con relé cifrado automático.',
     liveRelayBadge: 'Relé E2EE',
     liveRelayModeLabel: 'Modo de conexión en directo',
-    liveModeAuto: 'Automático (Servidor o GitHub Pages)',
+    liveModeAuto: 'Automático (servidor o relé cifrado)',
     liveModeRelay: 'Relé público cifrado (sin servidor)',
   },
   en: {
     appTagline: 'Glassmorphism chat in a single HTML file',
     landingHeroTitle: 'Fluid conversations, zero servers, zero limits.',
     landingHeroSubtitle:
-      'Naan blends the structure of Google Chat with the speed of WhatsApp inside a single HTML file for GitHub Pages: gradient glass themes, contacts, polls, checklists, and live tab sync.',
+      'Naan blends the structure of Google Chat with the speed of WhatsApp inside a single HTML file: gradient glass themes, contacts, polls, checklists, and live tab sync.',
     landingEnterCta: 'Open Naan',
     landingContactsCta: 'Manage contacts',
     landingFeature1Title: 'Real-time without APIs',
@@ -591,17 +591,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     createRoomBtn: 'Start live room',
     serverUrlOptional: 'WebSocket server URL (optional, empty = encrypted relay)',
     liveRoomDesc:
-      'Share the room code or invite link. Works both with a Node server and directly on GitHub Pages via encrypted relay.',
+      'Share the room code or invite link. Works with its own server or, when there is none, via encrypted relay.',
     liveRelayBadge: 'E2EE Relay',
     liveRelayModeLabel: 'Live connection mode',
-    liveModeAuto: 'Automatic (Server or GitHub Pages)',
+    liveModeAuto: 'Automatic (server or encrypted relay)',
     liveModeRelay: 'Encrypted public relay (serverless)',
   },
   pt: {
     appTagline: 'Chat glassmorphism num único ficheiro HTML',
     landingHeroTitle: 'Conversas fluidas, sem servidores nem limites.',
     landingHeroSubtitle:
-      'O Naan junta a clareza do Google Chat à agilidade do WhatsApp num único HTML para GitHub Pages: temas em gradiente, contactos, votações, listas e sincronização entre separadores.',
+      'O Naan junta a clareza do Google Chat à agilidade do WhatsApp num único HTML: temas em gradiente, contactos, votações, listas e sincronização entre separadores.',
     landingEnterCta: 'Entrar no Naan',
     landingContactsCta: 'Gerir contactos',
     landingFeature1Title: 'Tempo real sem APIs',
@@ -735,17 +735,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     createRoomBtn: 'Abrir sala ao vivo',
     serverUrlOptional: 'URL WebSocket personalizado (opcional, vazio = relay cifrado)',
     liveRoomDesc:
-      'Partilhe o código ou link de convite. Funciona com servidor próprio e no GitHub Pages por relay cifrado automático.',
+      'Partilhe o código ou link de convite. Funciona com servidor próprio ou, se não houver, por relay cifrado automático.',
     liveRelayBadge: 'Relay E2EE',
     liveRelayModeLabel: 'Modo de ligação ao vivo',
-    liveModeAuto: 'Automático (Servidor ou GitHub Pages)',
+    liveModeAuto: 'Automático (servidor ou relay cifrado)',
     liveModeRelay: 'Relay público cifrado (sem servidor)',
   },
   de: {
     appTagline: 'Glassmorphism-Chat in einer einzigen HTML-Datei',
     landingHeroTitle: 'Flüssige Gespräche, ohne Server, ohne Grenzen.',
     landingHeroSubtitle:
-      'Naan verbindet die Struktur von Google Chat mit der Geschwindigkeit von WhatsApp in einer einzigen HTML-Datei für GitHub Pages: Verlaufs-Themes, Kontakte, Umfragen, Checklisten und Tab-Sync.',
+      'Naan verbindet die Struktur von Google Chat mit der Geschwindigkeit von WhatsApp in einer einzigen HTML-Datei: Verlaufs-Themes, Kontakte, Umfragen, Checklisten und Tab-Sync.',
     landingEnterCta: 'Naan öffnen',
     landingContactsCta: 'Kontakte verwalten',
     landingFeature1Title: 'Echtzeit ohne APIs',
@@ -879,17 +879,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     createRoomBtn: 'Live-Raum starten',
     serverUrlOptional: 'Eigene WebSocket-URL (optional, leer = verschlüsseltes Relay)',
     liveRoomDesc:
-      'Teile Raumcode oder Einladungslink. Läuft mit eigenem Server sowie direkt auf GitHub Pages per verschlüsseltem Relay.',
+      'Teile Raumcode oder Einladungslink. Läuft mit eigenem Server oder, falls keiner vorhanden ist, per verschlüsseltem Relay.',
     liveRelayBadge: 'E2EE-Relay',
     liveRelayModeLabel: 'Live-Verbindungsmodus',
-    liveModeAuto: 'Automatisch (Server oder GitHub Pages)',
+    liveModeAuto: 'Automatisch (Server oder verschlüsseltes Relay)',
     liveModeRelay: 'Verschlüsseltes öffentliches Relay (ohne Server)',
   },
   zh: {
     appTagline: '单文件 HTML 玻璃拟态浏览器聊天',
     landingHeroTitle: '流畅对话，无需服务器，毫无限制。',
     landingHeroSubtitle:
-      'Naan 融合了 Google Chat 的清晰结构与 WhatsApp 的即时体验，浓缩于单个 HTML 文件，完美适配 GitHub Pages：渐变玻璃主题、联系人管理、投票、待办清单与跨标签实时同步。',
+      'Naan 融合了 Google Chat 的清晰结构与 WhatsApp 的即时体验，浓缩于单个 HTML 文件：渐变玻璃主题、联系人管理、投票、待办清单与跨标签实时同步。',
     landingEnterCta: '进入 Naan',
     landingContactsCta: '管理联系人',
     landingFeature1Title: '无 API 实时同步',
@@ -1023,17 +1023,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     createRoomBtn: '开启实时房间',
     serverUrlOptional: '自定义 WebSocket 地址（可选，留空=加密中继）',
     liveRoomDesc:
-      '分享房间码或邀请链接。支持自有服务器，也可在 GitHub Pages 上通过加密公共中继直接实时聊天。',
+      '分享房间码或邀请链接。支持自有服务器；没有服务器时，通过加密公共中继实时聊天。',
     liveRelayBadge: '加密中继',
     liveRelayModeLabel: '实时连接模式',
-    liveModeAuto: '自动（服务器或 GitHub Pages）',
+    liveModeAuto: '自动（服务器或加密中继）',
     liveModeRelay: '加密公共中继（无服务器）',
   },
   ar: {
     appTagline: 'دردشة زجاجية بتدرجات في ملف HTML واحد',
     landingHeroTitle: 'محادثات سلسة، بلا خوادم وبلا قيود.',
     landingHeroSubtitle:
-      'يجمع Naan بين تنظيم Google Chat وسرعة WhatsApp في ملف HTML واحد لصفحات GitHub Pages: ثيمات زجاجية متدرجة، جهات اتصال، استطلاعات، قوائم مهام ومزامنة فورية بين علامات التبويب.',
+      'يجمع Naan بين تنظيم Google Chat وسرعة WhatsApp في ملف HTML واحد: ثيمات زجاجية متدرجة، جهات اتصال، استطلاعات، قوائم مهام ومزامنة فورية بين علامات التبويب.',
     landingEnterCta: 'افتح Naan',
     landingContactsCta: 'إدارة جهات الاتصال',
     landingFeature1Title: 'تزامن فوري بلا خوادم',
@@ -1167,10 +1167,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     createRoomBtn: 'بدء غرفة مباشرة',
     serverUrlOptional: 'رابط خادم WebSocket مخصص (اختياري، فارغ = ترحيل مشفر)',
     liveRoomDesc:
-      'شارك رمز الغرفة أو الرابط. يعمل مع خادم مخصص وكذلك على GitHub Pages عبر ترحيل عام مشفر.',
+      'شارك رمز الغرفة أو الرابط. يعمل مع خادم مخصص، أو عبر ترحيل عام مشفر عند عدم وجوده.',
     liveRelayBadge: 'ترحيل مشفر',
     liveRelayModeLabel: 'وضع الاتصال المباشر',
-    liveModeAuto: 'تلقائي (الخادم أو GitHub Pages)',
+    liveModeAuto: 'تلقائي (الخادم أو الترحيل المشفر)',
     liveModeRelay: 'ترحيل عام مشفر (بدون خادم)',
   },
 };

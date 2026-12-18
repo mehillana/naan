@@ -1,13 +1,15 @@
 # Naan
 
-A modern, glassmorphism browser chat application built with React, TypeScript, and Tailwind CSS — designed to work both as a **single self-contained HTML file** on **GitHub Pages** (with zero backend required) and with an optional Node.js WebSocket server.
+A modern, glassmorphism browser chat application built with React, TypeScript, and Tailwind CSS — designed to work both as a **single self-contained HTML file** on any static web server (with zero backend required) and with its own Node.js WebSocket server for private real-time chat.
+
+🌐 **[naan.mehillana.cat](https://naan.mehillana.cat)**
 
 ---
 
 ## Key Features
 
 - **Direct Real-Time Cross-Device Chat**
-  - **GitHub Pages / Static Hosting (`E2EE Relay`)**: Automatically detects static environments (no Node backend required) and connects over WebSockets using **SHA-256 derived topics** and **256-bit AES-GCM (Web Crypto)** room encryption.
+  - **Static Hosting (`E2EE Relay`)**: Automatically detects static environments (no Node backend required) and connects over WebSockets using **SHA-256 derived topics** and **256-bit AES-GCM (Web Crypto)** room encryption.
   - **Self-Hosted WebSocket Mode**: Automatically switches to the built-in `/ws` Express + `ws` server when running on Node.js (or any custom WebSocket URL configured in room settings).
   - **Instant Room Invites**: Share a 6-character room code or `?room=CODE` invite link to sync participants, online presence, typing indicators, messages, polls, and checklists live.
 - **Clean Workspace & Contacts Management**
@@ -24,25 +26,18 @@ A modern, glassmorphism browser chat application built with React, TypeScript, a
 
 ---
 
-## Deploying to GitHub Pages
+## Publishing
 
-### Option A: Automatic Deployment with GitHub Actions (Recommended)
-This repository includes a preconfigured workflow at `.github/workflows/deploy.yml`:
-
-1. Push or upload the repository files (including `.github/workflows/deploy.yml` and `src/`) to GitHub.
-2. Open your repository **Settings → Pages**.
-3. Under **Build and deployment → Source**, select **GitHub Actions**.
-4. The workflow will build the single-file bundle and publish it automatically on every push to `main` or `master` (or manually via the **Actions** tab).
-
-### Option B: Manual Single-File Upload
-Because Vite is configured to inline all JS and CSS assets into a single file (`base: './'`):
+The app lives in the `naan/` folder. Vite inlines all JS and CSS into a single file (`base: './'`):
 
 ```bash
+cd naan
 npm install
 npm run build
 ```
 
-Upload the generated single `dist/index.html` file to any static host (or a GitHub Pages branch root) and it works out of the box.
+- **Static server:** upload the generated `dist/index.html` to any web server and it works out of the box, using the encrypted relay for live chat.
+- **Own server (recommended):** run `NODE_ENV=production npm start` to serve the app together with the private WebSocket server at `/ws`. This is how it runs at naan.mehillana.cat.
 
 ---
 
@@ -52,6 +47,7 @@ Requirements: **Node.js 20+**
 
 ```bash
 # Install dependencies
+cd naan
 npm install
 
 # Start the development server + WebSocket backend on http://localhost:3000
