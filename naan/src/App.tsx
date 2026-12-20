@@ -929,7 +929,7 @@ export default function App() {
         id: convId,
         type: 'channel',
         name: cleanName,
-        description: `LIVE · ${code}`,
+        description: t(language, 'liveRoomTitle'),
         color: '#0D9488',
         participantIds: [prev.currentUserId],
         unreadCount: 0,
@@ -947,19 +947,31 @@ export default function App() {
     liveClientRef.current?.joinRoom({
       roomCode: code,
       roomName: cleanName.replace(/^#/, ''),
-      roomDescription: `LIVE · ${code}`,
+      roomDescription: t(language, 'liveRoomTitle'),
       user: currentUser,
     });
 
     if (wasFirst) setBurstKey((k) => k + 1);
     setActiveView('chat');
     setMobileShowMain(true);
-    showToast(`${cleanName} (${code})`);
+    showToast(cleanName);
+  };
+
+  const buildInviteLink = (roomCode: string) => {
+    const relaySuffix = liveTransportMode === 'relay' ? '&relay=1' : '';
+    return `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(roomCode)}${relaySuffix}`;
   };
 
   const handleCopyInviteLink = async (roomCode: string) => {
-    const relaySuffix = liveTransportMode === 'relay' ? '&relay=1' : '';
-    const url = `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(roomCode)}${relaySuffix}`;
+    const url = buildInviteLink(roomCode);
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      try {
+        await navigator.share({title: 'Naan', url});
+        return;
+      } catch {
+        /* cancel·lat: el copiem */
+      }
+    }
     try {
       await navigator.clipboard.writeText(url);
       showToast(t(language, 'inviteCopied'));
@@ -1663,6 +1675,7 @@ export default function App() {
           initialTab={liveModalTab}
           onClose={() => setLiveModalTab(null)}
           onJoinOrCreateRoom={handleJoinOrCreateLiveRoom}
+          buildInviteLink={buildInviteLink}
         />
       )}
 

@@ -67,7 +67,7 @@ export function ChatHeader({
   const [inviteCopied, setInviteCopied] = useState(false);
   const latestPinned = pinnedMessages[pinnedMessages.length - 1];
   const subtitle = conversation.isLiveRoom && conversation.roomCode
-    ? `${conversation.roomCode} · ${Math.max(1, liveOnlineCount)} ${t(language, 'onlineNow')}`
+    ? `${Math.max(1, liveOnlineCount)} ${t(language, 'onlineNow')}`
     : conversation.type === 'channel'
       ? `${conversation.participantIds.length} ${t(language, 'participants').toLowerCase()}`
       : conversation.description;
@@ -148,7 +148,7 @@ export function ChatHeader({
                 <Link2 className="h-3.5 w-3.5" />
               )}
               <span className="hidden sm:inline">
-                {inviteCopied ? t(language, 'inviteCopied') : conversation.roomCode}
+                {inviteCopied ? t(language, 'inviteCopied') : t(language, 'inviteBtn')}
               </span>
             </button>
           )}

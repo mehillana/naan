@@ -1,13 +1,10 @@
 import {
   ArrowRight,
-  CheckCheck,
   Globe,
-  Layers,
   Mic,
   Palette,
   PenTool,
   Share2,
-  ShieldCheck,
   Sparkles,
   Users,
   Zap,
@@ -17,6 +14,7 @@ import {LANGUAGES, t} from '../i18n/translations';
 import {THEME_LIST, type NaanThemePreset} from '../themes/themes';
 import type {LanguageCode, ThemePresetId} from '../types/chat';
 import {NaanLogo} from './NaanLogo';
+import {DemoChat} from './DemoChat';
 
 interface LandingViewProps {
   theme: NaanThemePreset;
@@ -260,89 +258,7 @@ export function LandingView({
               </span>
             </motion.div>
 
-            <div className="relative rounded-3xl border border-white/65 bg-white/60 p-5 shadow-2xl backdrop-blur-2xl dark:border-slate-700/70 dark:bg-slate-900/65">
-              {/* Mock Window Top */}
-              <div className="flex items-center justify-between border-b border-slate-200/60 pb-3.5 dark:border-slate-800/80">
-                <div className="flex items-center gap-3">
-                  <NaanLogo themePreset={theme.id} size="sm" animated={false} />
-                  <div>
-                    <p dir="ltr" className="text-sm font-bold text-slate-900 dark:text-white">
-                      #naan-workspace
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      BroadcastChannel · IndexedDB
-                    </p>
-                  </div>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                  <ShieldCheck className="h-4 w-4" />
-                  100% Local
-                </span>
-              </div>
-
-              {/* Animated Sample Conversation (No predefined contacts) */}
-              <div className="mt-4 space-y-3">
-                <motion.div
-                  initial={{opacity: 0, x: -14}}
-                  animate={{opacity: 1, x: 0}}
-                  transition={{delay: 0.22, type: 'spring', stiffness: 280, damping: 24}}
-                  className={`max-w-[85%] rounded-2xl rounded-ts-sm px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 ${theme.peerBubbleGlass}`}
-                >
-                  <p className="mb-0.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                    Naan · 10:42
-                  </p>
-                  <p>Workspace net i llest: crea els teus propis grups, contactes, enquestes i dibuixos!</p>
-                </motion.div>
-
-                <motion.div
-                  initial={{opacity: 0, x: 14}}
-                  animate={{opacity: 1, x: 0}}
-                  transition={{delay: 0.38, type: 'spring', stiffness: 280, damping: 24}}
-                  className="flex justify-end"
-                >
-                  <div
-                    style={{background: theme.ownBubbleGradient}}
-                    className="max-w-[85%] rounded-2xl rounded-te-sm px-4 py-2.5 text-sm text-white shadow-md"
-                  >
-                    <p>I tot en un únic fitxer HTML amb 6 temes degradats, 7 idiomes, notes de veu i stickers!</p>
-                    <div className="mt-1 flex items-center justify-end gap-1 text-[10px] text-white/80">
-                      <span className="font-mono tabular-nums">10:43</span>
-                      <CheckCheck className="h-3.5 w-3.5" />
-                    </div>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  initial={{opacity: 0, y: 12}}
-                  animate={{opacity: 1, y: 0}}
-                  transition={{delay: 0.54, type: 'spring', stiffness: 280, damping: 24}}
-                  className={`max-w-[88%] rounded-2xl px-4 py-3 text-xs ${theme.peerBubbleGlass}`}
-                >
-                  <div className="flex items-center justify-between font-semibold text-slate-800 dark:text-slate-100">
-                    <span className="flex items-center gap-2">
-                      <Layers className="h-3.5 w-3.5 text-blue-500" />
-                      <span>{t(language, 'checklistTitle')}</span>
-                    </span>
-                    {/* Animated live typing indicator dots */}
-                    <span className="inline-flex items-center gap-1" aria-hidden="true">
-                      {[0, 0.18, 0.36].map((delay, i) => (
-                        <motion.span
-                          key={i}
-                          animate={{y: [0, -3, 0], opacity: [0.4, 1, 0.4]}}
-                          transition={{duration: 1.1, repeat: Infinity, delay}}
-                          className="h-1.5 w-1.5 rounded-full bg-blue-500"
-                        />
-                      ))}
-                    </span>
-                  </div>
-                  <div className="mt-2 space-y-1.5 text-slate-600 dark:text-slate-300">
-                    <p>☑ Zero contactes ni grups predefinits</p>
-                    <p>☑ Notes de veu, pissarra, stickers i efectes</p>
-                    <p>☑ 6 temes Glassmorphism + 7 idiomes</p>
-                  </div>
-                </motion.div>
-              </div>
-            </div>
+            <DemoChat theme={theme} language={language} />
           </motion.div>
         </div>
 

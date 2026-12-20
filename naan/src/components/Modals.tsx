@@ -12,6 +12,7 @@ import {
   Radio,
   RotateCcw,
   Search,
+  Share2,
   Trash2,
   Upload,
   UserPlus,
@@ -1606,6 +1607,7 @@ interface LiveRoomModalProps {
     customServerUrl?: string;
     reconnectTransport?: boolean;
   }) => void;
+  buildInviteLink: (roomCode: string) => string;
 }
 
 export function LiveRoomModal({
@@ -1613,7 +1615,11 @@ export function LiveRoomModal({
   initialTab = 'create',
   onClose,
   onJoinOrCreateRoom,
+  buildInviteLink,
 }: LiveRoomModalProps) {
+  // Quan s'acaba de crear la sala, el modal mostra l'enllaç per convidar
+  const [readyCode, setReadyCode] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
   const [tab, setTab] = useState<'create' | 'join'>(initialTab);
   const [roomName, setRoomName] = useState('');
   const [createdCode, setCreatedCode] = useState(() => generateRoomCode());
@@ -1644,7 +1650,7 @@ export function LiveRoomModal({
         customServerUrl: customServerUrl.trim() || undefined,
         reconnectTransport,
       });
-      onClose();
+      setReadyCode(code);
       return;
     }
 
@@ -1695,6 +1701,91 @@ export function LiveRoomModal({
           </button>
         </div>
 
+        {readyCode ? (
+          <motion.div
+            initial={{opacity: 0, y: 10}}
+            animate={{opacity: 1, y: 0}}
+            transition={{duration: 0.3, ease: [0.16, 1, 0.3, 1]}}
+            className="mt-4 space-y-3"
+          >
+            <div className="flex flex-col items-center gap-2 rounded-2xl bg-emerald-50/80 px-4 py-4 text-center dark:bg-emerald-950/40">
+              <motion.span
+                initial={{scale: 0.4, rotate: -20}}
+                animate={{scale: 1, rotate: 0}}
+                transition={{type: 'spring', stiffness: 360, damping: 16}}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500 text-white shadow-md"
+              >
+                <Check className="h-6 w-6" />
+              </motion.span>
+              <p className="text-sm font-bold text-slate-900 dark:text-white">{t(language, 'roomReadyTitle')}</p>
+              <p className="text-xs text-slate-600 dark:text-slate-300">{t(language, 'roomReadyDesc')}</p>
+            </div>
+            <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-950">
+              <Link2 className="h-4 w-4 shrink-0 text-slate-400" />
+              <input
+                readOnly
+                value={buildInviteLink(readyCode)}
+                onFocus={(e) => e.currentTarget.select()}
+                aria-label={t(language, 'liveRoomCode')}
+                className="min-w-0 flex-1 bg-transparent text-xs text-slate-700 focus:outline-none dark:text-slate-200"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(buildInviteLink(readyCode));
+                    setCopied(true);
+                    window.setTimeout(() => setCopied(false), 1800);
+                  } catch {
+                    /* el camp de text ja permet copiar-lo a mà */
+                  }
+                }}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                {copied ? t(language, 'inviteCopied') : t(language, 'copyLinkBtn')}
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  const url = buildInviteLink(readyCode);
+                  if (navigator.share) {
+                    try {
+                      await navigator.share({title: 'Naan', text: roomName.trim() || 'Naan', url});
+                      return;
+                    } catch {
+                      /* cancel·lat */
+                    }
+                  }
+                  try {
+                    await navigator.clipboard.writeText(url);
+                    setCopied(true);
+                    window.setTimeout(() => setCopied(false), 1800);
+                  } catch {
+                    /* res */
+                  }
+                }}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                <Share2 className="h-3.5 w-3.5" />
+                {t(language, 'shareLinkBtn')}
+              </button>
+            </div>
+            <div className="flex justify-end pt-1">
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+              >
+                <Radio className="h-3.5 w-3.5" />
+                {t(language, 'openRoomBtn')}
+              </button>
+            </div>
+          </motion.div>
+        ) : (
+          <>
         <div className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
           <button
             type="button"
@@ -1732,34 +1823,12 @@ export function LiveRoomModal({
                   autoFocus
                   value={roomName}
                   onChange={(e) => setRoomName(e.target.value)}
-                  placeholder="general-live"
+                  placeholder="sopar-de-dissabte"
                   aria-label={t(language, 'roomNamePlaceholder')}
                   className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 />
               </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  {t(language, 'liveRoomCode')}
-                </label>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={createdCode}
-                    onChange={(e) => setCreatedCode(normalizeRoomCode(e.target.value))}
-                    aria-label={t(language, 'liveRoomCode')}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm font-bold tracking-wider text-slate-900 uppercase focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setCreatedCode(generateRoomCode())}
-                    aria-label="Regenerate code"
-                    className="shrink-0 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                  >
-                    <RotateCcw className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
             </>
           ) : (
             <div>
@@ -1785,10 +1854,34 @@ export function LiveRoomModal({
               className="text-[11px] font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
             >
               {showAdvanced ? '▾ ' : '▸ '}
-              {t(language, 'serverUrlOptional')}
+              {t(language, 'advancedOptions')}
             </button>
             {showAdvanced && (
               <div className="mt-2 space-y-2 rounded-2xl border border-slate-200/80 bg-slate-50/75 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+                {tab === 'create' && (
+              <div>
+                <label className="mb-1 block text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                  {t(language, 'customRoomCode')}
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={createdCode}
+                    onChange={(e) => setCreatedCode(normalizeRoomCode(e.target.value))}
+                    aria-label={t(language, 'customRoomCode')}
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm font-bold tracking-wider text-slate-900 uppercase focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setCreatedCode(generateRoomCode())}
+                    aria-label="Regenerate code"
+                    className="shrink-0 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+                )}
                 <div>
                   <label className="mb-1 block text-[11px] font-semibold text-slate-600 dark:text-slate-300">
                     {t(language, 'liveRelayModeLabel')}
@@ -1803,6 +1896,9 @@ export function LiveRoomModal({
                     <option value="relay">{t(language, 'liveModeRelay')}</option>
                   </select>
                 </div>
+                <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                  {t(language, 'serverUrlOptional')}
+                </label>
                 <input
                   type="url"
                   value={customServerUrl}
@@ -1835,6 +1931,8 @@ export function LiveRoomModal({
             </button>
           </div>
         </form>
+          </>
+        )}
       </motion.div>
     </div>
   );
