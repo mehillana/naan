@@ -37,7 +37,7 @@ npm run build
 ```
 
 - **Static server:** upload the generated `dist/index.html` to any web server and it works out of the box, using the encrypted relay for live chat.
-- **Own server (recommended):** run `NODE_ENV=production npm start` to serve the app together with the private WebSocket server at `/ws`. This is how it will run at naan.mehillana.cat (from January 2027).
+- **Own server (recommended):** run `NODE_ENV=production npm start` to serve the app together with the private WebSocket server at `/ws`. This is how it will run on the /mehillana home server.
 
 ---
 
