@@ -19,6 +19,7 @@ export const LANGUAGES: LanguageMeta[] = [
 
 export const TRANSLATION_KEYS = [
   'appTagline',
+  'sensitiveWarning',
   'landingHeroTitle',
   'landingHeroSubtitle',
   'landingEnterCta',
@@ -175,6 +176,7 @@ type TranslationDict = Record<TranslationKey, string>;
 export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
   ca: {
     appTagline: "Xat privat, ràpid i en català",
+    sensitiveWarning: 'Compartir temes sensibles et podria comprometre.',
     landingHeroTitle: "Parla amb qui vulguis, sense complicacions.",
     landingHeroSubtitle: "Crea una sala, envia l’enllaç i ja esteu parlant. Missatges xifrats, enquestes, llistes, notes de veu i dibuixos, sense comptes ni anuncis.",
     landingEnterCta: 'Entra a Naan',
@@ -325,6 +327,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
   },
   es: {
     appTagline: "Chat privado, rápido y sencillo",
+    sensitiveWarning: 'Compartir temas sensibles podría comprometerte.',
     landingHeroTitle: "Habla con quien quieras, sin complicaciones.",
     landingHeroSubtitle: "Crea una sala, envía el enlace y ya estáis hablando. Mensajes cifrados, encuestas, listas, notas de voz y dibujos, sin cuentas ni anuncios.",
     landingEnterCta: 'Entrar en Naan',
@@ -475,6 +478,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
   },
   en: {
     appTagline: "Private, fast, simple chat",
+    sensitiveWarning: 'Sharing sensitive topics could compromise you.',
     landingHeroTitle: "Talk to anyone, without the hassle.",
     landingHeroSubtitle: "Create a room, send the link and you are talking. Encrypted messages, polls, lists, voice notes and sketches – no accounts, no ads.",
     landingEnterCta: 'Open Naan',
@@ -625,6 +629,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
   },
   pt: {
     appTagline: "Chat privado, rápido e simples",
+    sensitiveWarning: 'Partilhar temas sensíveis pode comprometer-te.',
     landingHeroTitle: "Fale com quem quiser, sem complicações.",
     landingHeroSubtitle: "Crie uma sala, envie o link e já estão a conversar. Mensagens cifradas, sondagens, listas, notas de voz e desenhos, sem contas nem anúncios.",
     landingEnterCta: 'Entrar no Naan',
@@ -775,6 +780,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
   },
   de: {
     appTagline: "Privater, schneller, einfacher Chat",
+    sensitiveWarning: 'Das Teilen sensibler Themen könnte dich gefährden.',
     landingHeroTitle: "Sprich mit wem du willst – ganz ohne Aufwand.",
     landingHeroSubtitle: "Raum erstellen, Link schicken, und schon redet ihr. Verschlüsselte Nachrichten, Umfragen, Listen, Sprachnotizen und Skizzen – ohne Konto, ohne Werbung.",
     landingEnterCta: 'Naan öffnen',
@@ -925,6 +931,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
   },
   zh: {
     appTagline: "私密、快速、简单的聊天",
+    sensitiveWarning: '分享敏感话题可能会让你陷入风险。',
     landingHeroTitle: "想和谁聊就和谁聊，毫不费力。",
     landingHeroSubtitle: "创建一个房间，发送链接，马上开聊。加密消息、投票、清单、语音和涂鸦，无需注册，没有广告。",
     landingEnterCta: '进入 Naan',
@@ -1075,6 +1082,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
   },
   ar: {
     appTagline: "دردشة خاصة وسريعة وبسيطة",
+    sensitiveWarning: 'قد تُعرّضك مشاركة المواضيع الحساسة للخطر.',
     landingHeroTitle: "تحدّث مع من تشاء، بلا تعقيد.",
     landingHeroSubtitle: "أنشئ غرفة، أرسل الرابط وابدأوا الحديث. رسائل مشفّرة واستطلاعات وقوائم وملاحظات صوتية ورسومات، بلا حسابات ولا إعلانات.",
     landingEnterCta: 'افتح Naan',

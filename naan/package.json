@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test": "tsx --test src/utils/chatLogic.test.ts src/utils/mqttRelay.test.ts src/i18n/translations.test.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

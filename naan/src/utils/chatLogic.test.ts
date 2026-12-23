@@ -356,8 +356,39 @@ test('normalizeRoomCode and generateRoomCode produce clean alphanumeric room cod
   assert.equal(normalizeRoomCode('https://naan.app/?room=xat-77a '), 'XAT-77A');
   assert.equal(normalizeRoomCode('  abc 123! '), 'ABC123');
   const code = generateRoomCode();
-  assert.equal(code.length, 6);
-  assert.match(code, /^[A-Z0-9]{6}$/);
+  assert.equal(code.length, 16);
+  assert.match(code, /^[A-HJ-NP-Z2-9]{16}$/);
+});
+
+test('generateRoomCode uses crypto.getRandomValues, not Math.random', () => {
+  const original = Math.random;
+  Math.random = () => {
+    throw new Error('Math.random no s’ha de fer servir per als codis de sala');
+  };
+  try {
+    const codes = new Set(Array.from({length: 2000}, () => generateRoomCode()));
+    assert.equal(codes.size, 2000);
+  } finally {
+    Math.random = original;
+  }
+  // tots els símbols de l'alfabet surten amb una freqüència semblant
+  const comptes = new Map<string, number>();
+  for (let i = 0; i < 2000; i += 1) for (const ch of generateRoomCode()) comptes.set(ch, (comptes.get(ch) ?? 0) + 1);
+  assert.equal(comptes.size, 32);
+  for (const n of comptes.values()) assert.ok(n > 700 && n < 1300, `freqüència desequilibrada: ${n}`);
+});
+
+test('invite links keep working with 16-character codes', () => {
+  const code = generateRoomCode();
+  const base = 'https://mehillana.github.io/naan/';
+  assert.equal(normalizeRoomCode(`${base}?room=${encodeURIComponent(code)}`), code);
+  assert.equal(normalizeRoomCode(`${base}?room=${encodeURIComponent(code)}&relay=1`), code);
+  assert.equal(normalizeRoomCode(`${base}?foo=1&room=${code.toLowerCase()}#xat`), code);
+  assert.equal(normalizeRoomCode(code.toLowerCase()), code);
+  // els codis antics de 6 caràcters també s'accepten
+  assert.equal(normalizeRoomCode(`${base}?room=ABC234&relay=1`), 'ABC234');
+  const params = new URLSearchParams(new URL(`${base}?room=${encodeURIComponent(code)}&relay=1`).search);
+  assert.equal(normalizeRoomCode(params.get('room') ?? ''), code);
 });
 
 test('applyRemoteRoomState and upsertLiveMessageInState sync room idempotently', () => {

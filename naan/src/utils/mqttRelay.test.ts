@@ -58,3 +58,16 @@ test('deriveRelayTopicPrefix and AES-GCM relay encryption protect room privacy',
 
   await assert.rejects(() => decryptRelayJson('WRONG1', encrypted));
 });
+
+test('16-character room codes from invite links work with the encrypted relay', async () => {
+  const {generateRoomCode, normalizeRoomCode} = await import('./chatLogic');
+  const code = generateRoomCode();
+  const desDelEnllac = normalizeRoomCode(`https://mehillana.github.io/naan/?room=${code}&relay=1`);
+  assert.equal(desDelEnllac, code);
+  // qui crea la sala i qui hi entra per l'enllaç arriben al mateix tema i es poden llegir
+  assert.equal(await deriveRelayTopicPrefix(code), await deriveRelayTopicPrefix(desDelEnllac));
+  const encrypted = await encryptRelayJson(code, {text: 'hola'});
+  const decrypted = await decryptRelayJson<{text: string}>(desDelEnllac, encrypted);
+  assert.equal(decrypted.text, 'hola');
+  await assert.rejects(() => decryptRelayJson(generateRoomCode(), encrypted));
+});

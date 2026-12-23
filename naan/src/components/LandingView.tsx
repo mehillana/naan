@@ -161,6 +161,11 @@ export function LandingView({
               {t(language, 'landingHeroSubtitle')}
             </p>
 
+            <p role="note" className="flex max-w-xl items-start gap-2 rounded-xl border border-amber-300/70 bg-amber-50/80 px-3 py-2 text-sm font-semibold text-amber-900 dark:border-amber-500/40 dark:bg-amber-950/40 dark:text-amber-200">
+              <span aria-hidden="true">⚠️</span>
+              <span>{t(language, 'sensitiveWarning')}</span>
+            </p>
+
             {/* Primary & Secondary CTAs */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <motion.button

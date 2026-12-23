@@ -679,20 +679,33 @@ export function generateStandaloneArchiveHtml(
 </html>`;
 }
 
+export const ROOM_CODE_LENGTH = 16;
+// Sense 0/O ni 1/I/L perquè els codis es puguin dictar sense confusions. 32 símbols: cada caràcter són 5 bits.
+const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
 export function normalizeRoomCode(input: string): string {
-  const cleaned = input.trim().replace(/^.*room=/i, '');
+  const trimmed = input.trim();
+  // Si és un enllaç d'invitació, agafa només el valor de ?room= (sense &relay=1 ni res més)
+  const match = trimmed.match(/[?&#]room=([^&#\s]*)/i);
+  let cleaned = match ? match[1] : trimmed.replace(/^.*room=/i, '');
+  try {
+    cleaned = decodeURIComponent(cleaned);
+  } catch {
+    // codi amb un % solt: es neteja igualment a sota
+  }
   return cleaned
     .toUpperCase()
     .replace(/[^A-Z0-9-]/g, '')
-    .slice(0, 16);
+    .slice(0, ROOM_CODE_LENGTH);
 }
 
+// Codi de sala de 16 caràcters (80 bits) amb el generador criptogràfic del navegador.
+// 256 és múltiple de 32, així que agafar els 5 bits baixos de cada byte no afavoreix cap lletra.
 export function generateRoomCode(): string {
-  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = new Uint8Array(ROOM_CODE_LENGTH);
+  globalThis.crypto.getRandomValues(bytes);
   let out = '';
-  for (let i = 0; i < 6; i += 1) {
-    out += alphabet[Math.floor(Math.random() * alphabet.length)];
-  }
+  for (const b of bytes) out += ROOM_CODE_ALPHABET[b & 31];
   return out;
 }
 
