@@ -161,9 +161,8 @@ export function LandingView({
               {t(language, 'landingHeroSubtitle')}
             </p>
 
-            <p role="note" className="flex max-w-xl items-start gap-2 rounded-xl border border-amber-300/70 bg-amber-50/80 px-3 py-2 text-sm font-semibold text-amber-900 dark:border-amber-500/40 dark:bg-amber-950/40 dark:text-amber-200">
-              <span aria-hidden="true">⚠️</span>
-              <span>{t(language, 'sensitiveWarning')}</span>
+            <p className="max-w-xl text-xs text-slate-500 dark:text-slate-400">
+              {t(language, 'sensitiveWarning')}
             </p>
 
             {/* Primary & Secondary CTAs */}

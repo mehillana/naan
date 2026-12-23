@@ -341,8 +341,8 @@ export function Composer({
         </AnimatePresence>
       </div>
 
-      <p role="note" className="mb-1 px-1 text-[11px] font-medium text-amber-700 dark:text-amber-300">
-        ⚠️ {t(language, 'sensitiveWarning')}
+      <p className="mb-1 px-1 text-[10px] text-slate-400 dark:text-slate-500">
+        {t(language, 'sensitiveWarning')}
       </p>
 
       {/* Markdown Quick Formatting Toolbar */}
