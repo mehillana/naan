@@ -38,21 +38,25 @@ export function LandingView({
       icon: Zap,
       title: t(language, 'landingFeature1Title'),
       desc: t(language, 'landingFeature1Desc'),
+      il: 'moment',
     },
     {
       icon: Palette,
       title: t(language, 'landingFeature2Title'),
       desc: t(language, 'landingFeature2Desc'),
+      il: 'bonic',
     },
     {
       icon: Users,
       title: t(language, 'landingFeature3Title'),
       desc: t(language, 'landingFeature3Desc'),
+      il: null,
     },
     {
       icon: Share2,
       title: t(language, 'landingFeature4Title'),
       desc: t(language, 'landingFeature4Desc'),
+      il: 'privat',
     },
   ];
 
@@ -246,6 +250,14 @@ export function LandingView({
             transition={{duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1]}}
             className="relative lg:col-span-6"
           >
+            <img
+              src={`${import.meta.env.BASE_URL}il/naan-general.webp`}
+              alt=""
+              width={1400}
+              height={990}
+              className="mb-4 w-full rounded-3xl border border-white/60 bg-white shadow-sm dark:border-slate-800/80"
+            />
+
             {/* Floating Mini Glass Capability Chips */}
             <motion.div
               animate={{y: [0, -6, 0]}}
@@ -282,12 +294,23 @@ export function LandingView({
                 transition={{delay: 0.14 + idx * 0.06, duration: 0.36}}
                 className="rounded-2xl border border-white/60 bg-white/55 p-5 shadow-xs backdrop-blur-2xl dark:border-slate-800/80 dark:bg-slate-900/55"
               >
-                <div
-                  style={{background: theme.accentGradient}}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-white shadow-xs"
-                >
-                  <Icon className="h-4 w-4" />
-                </div>
+                {feat.il ? (
+                  <img
+                    src={`${import.meta.env.BASE_URL}il/naan-${feat.il}.webp`}
+                    alt=""
+                    width={800}
+                    height={566}
+                    loading="lazy"
+                    className="w-full rounded-xl bg-white"
+                  />
+                ) : (
+                  <div
+                    style={{background: theme.accentGradient}}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-white shadow-xs"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </div>
+                )}
                 <h2 className="mt-3.5 text-sm font-bold text-slate-900 dark:text-white">
                   {feat.title}
                 </h2>
