@@ -8,6 +8,8 @@ import {MqttRelayTransport} from './mqttRelay';
 
 const CUSTOM_WS_URL_KEY = 'naan_custom_ws_url_v1';
 const LIVE_MODE_PREF_KEY = 'naan_live_mode_pref_v1';
+// Servidor propi de /mehillana (la Raspberry Pi), si està encès. Es llegeix de servidor.json en obrir l'app.
+export const MEHILLANA_WS_KEY = 'naan_mehillana_ws_v1';
 
 export type LiveModePreference = 'auto' | 'relay';
 
@@ -56,6 +58,12 @@ export function getDefaultWebSocketUrl(): string {
     if (custom) return toWebSocketUrl(custom);
   } catch {
     // Ignore storage access failure
+  }
+  try {
+    const propi = localStorage.getItem(MEHILLANA_WS_KEY)?.trim();
+    if (propi) return propi;
+  } catch {
+    // Ignore
   }
   if (isKnownStaticHost()) return '';
   const wsProto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
