@@ -21,25 +21,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Install and build Naan
+      - name: Prepara la pàgina que porta a Meh OS
         run: |
-          if [ -f package.json ]; then
-            npm install --legacy-peer-deps --no-audit --no-fund
-            npm run build
-            mkdir -p _pages && cp -r dist/. _pages/
-          elif [ -f naan/package.json ]; then
-            cd naan
-            npm install --legacy-peer-deps --no-audit --no-fund
-            npm run build
-            mkdir -p ../_pages && cp -r dist/. ../_pages/
-          else
-            echo "package.json not found" && exit 1
-          fi
+          # Naan ara és una app de Meh OS: la web només hi porta
+          mkdir -p _pages && cp -r redireccio/. _pages/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

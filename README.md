@@ -1,5 +1,7 @@
 # Naan
 
+> **Naan ara és dins de Meh OS.** Des del 26 de desembre de 2026, els xats, les trucades i els contactes de Naan són una sola app de [Meh OS](https://mehillana.github.io/mehillana/os/), amb la mateixa xarxa xifrada de punta a punta i en català, anglès i castellà. Aquest repositori es queda com a arxiu del codi de la Naan antiga; la web [mehillana.github.io/naan](https://mehillana.github.io/naan/) porta a Meh OS.
+
 A modern, glassmorphism browser chat application built with React, TypeScript, and Tailwind CSS — designed to work both as a **single self-contained HTML file** on any static web server (with zero backend required) and with its own Node.js WebSocket server for private real-time chat.
 
 🌐 **[mehillana.github.io/naan](https://mehillana.github.io/naan/)**
